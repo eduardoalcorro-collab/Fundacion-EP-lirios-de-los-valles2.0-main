@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitio en Mantenimiento - Fundación EP Lirio de los Valles</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-light: #14b8a6;
+            --secondary: #d1fae5;
+            --accent: #f59e0b;
+            --white: #ffffff;
+            --gray-light: rgba(255, 255, 255, 0.7);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --border-radius: 16px;
+            --border-radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #047857 50%, #065f46 100%);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+            padding: var(--spacing-sm);
+        }
+
+        /* Efectos de partículas de fondo */
+        .particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        .maintenance-container {
+            text-align: center;
+            max-width: 900px;
+            width: 100%;
+            padding: var(--spacing-lg);
+            z-index: 10;
+            position: relative;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .logo-section {
+            margin-bottom: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .logo-container {
+            width: 180px;
+            height: 180px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: var(--spacing-md);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--glass-border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            padding: var(--spacing-sm);
+            animation: pulse 3s infinite ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-container::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, rgba(255,255,255,0.1), transparent);
+            animation: rotate 10s linear infinite;
+        }
+
+        .logo-container::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 50%;
+            z-index: 2;
+            position: relative;
+        }
+
+        .logo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            z-index: 2;
+            position: relative;
+        }
+
+        .logo-placeholder i {
+            font-size: 3.5rem;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .logo-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--secondary), #a7f3d0, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: var(--spacing-xs);
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        h1 {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--white), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            font-weight: 500;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .message {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            line-height: 1.6;
+            margin-bottom: var(--spacing-xl);
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            border-radius: var(--border-radius);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-lg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card h3 {
+            margin-bottom: var(--spacing-md);
+            font-weight: 600;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--spacing-xs);
+        }
+
+        .card h3 i {
+            color: var(--accent);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: var(--spacing-sm);
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), #34d399, var(--accent));
+            border-radius: 5px;
+            width: 65%;
+            transition: width 1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: var(--spacing-sm);
+            flex-wrap: wrap;
+        }
+
+        .contact-item i {
+            width: 20px;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--glass-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .social-link:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .social-link:hover::before {
+            left: 100%;
+        }
+
+        /* Countdown */
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: var(--spacing-md);
+            flex-wrap: wrap;
+        }
+
+        .countdown-item {
+            text-align: center;
+            min-width: 90px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: var(--border-radius-sm);
+            padding: var(--spacing-sm);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .countdown-number {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-light), #34d399, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            line-height: 1;
+            margin-bottom: var(--spacing-xs);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .countdown-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2); }
+            50% { transform: scale(1.03); box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3); }
+            100% { transform: scale(1); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .floating-icon {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.07;
+            animation: float 10s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        .icon-1 { top: 5%; left: 5%; animation-delay: 0s; }
+        .icon-2 { top: 15%; right: 10%; animation-delay: 2s; }
+        .icon-3 { bottom: 20%; left: 10%; animation-delay: 4s; }
+        .icon-4 { bottom: 10%; right: 5%; animation-delay: 6s; }
+        .icon-5 { top: 30%; left: 3%; animation-delay: 1s; }
+        .icon-6 { top: 50%; right: 3%; animation-delay: 3s; }
+        .icon-7 { top: 70%; left: 8%; animation-delay: 5s; }
+        .icon-8 { top: 25%; right: 15%; animation-delay: 7s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .maintenance-container {
+                padding: var(--spacing-md);
+            }
+            
+            .logo-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .logo-placeholder i {
+                font-size: 3rem;
+            }
+            
+            .logo-text {
+                font-size: 2.2rem;
+            }
+            
+            .card {
+                padding: var(--spacing-md);
+            }
+            
+            .countdown-item {
+                min-width: 80px;
+                padding: var(--spacing-sm) var(--spacing-xs);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: var(--spacing-xs);
+            }
+            
+            .maintenance-container {
+                padding: var(--spacing-sm);
+            }
+            
+            .logo-section {
+                margin-bottom: var(--spacing-lg);
+            }
+            
+            .logo-container {
+                width: 130px;
+                height: 130px;
+                margin-bottom: var(--spacing-sm);
+            }
+            
+            .logo-placeholder i {
+                font-size: 2.5rem;
+            }
+            
+            .logo-text {
+                font-size: 1.8rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 1rem;
+            }
+            
+            .card {
+                padding: var(--spacing-sm);
+                margin-bottom: var(--spacing-md);
+            }
+            
+            .countdown-timer {
+                gap: var(--spacing-sm);
+            }
+            
+            .countdown-item {
+                min-width: 70px;
+            }
+            
+            .countdown-number {
+                font-size: 1.8rem;
+            }
+            
+            .social-link {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .floating-icon {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .countdown-timer {
+                gap: var(--spacing-xs);
+            }
+            
+            .countdown-item {
+                min-width: 65px;
+                padding: var(--spacing-xs);
+            }
+            
+            .countdown-number {
+                font-size: 1.5rem;
+            }
+            
+            .countdown-label {
+                font-size: 0.7rem;
+            }
+            
+            .logo-text {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Iconos flotantes de fondo -->
+    <div class="floating-icon icon-1">🌱</div>
+    <div class="floating-icon icon-2">🌿</div>
+    <div class="floating-icon icon-3">🍃</div>
+    <div class="floating-icon icon-4">🌳</div>
+    <div class="floating-icon icon-5">💧</div>
+    <div class="floating-icon icon-6">🌎</div>
+    <div class="floating-icon icon-7">🌸</div>
+    <div class="floating-icon icon-8">🌺</div>
+
+    <div class="maintenance-container">
+        <div class="logo-section">
+            <div class="logo-container">
+                <!-- Reemplaza esta sección con tu logo -->
+                <img src="./img/logo.jpg" alt="Logo Fundación EP Lirio de los Valles" class="logo-img">
+                <div class="logo-placeholder">
+                    
+                </div>
+            </div>
+            <div class="logo-text">Fundación EP Lirio de los Valles</div>
+            <div class="logo-subtitle">Fundación Ecológica</div>
+        </div>
+
+        <h1>Sitio en Mantenimiento</h1>
+        
+        <p class="subtitle">Estamos mejorando nuestra experiencia digital</p>
+        
+        <p class="message">
+            Nuestro sitio web está experimentando actualizaciones importantes para brindarte 
+            una mejor experiencia. Estamos trabajando diligentemente para volver pronto 
+            con un sitio renovado y más funcional.
+        </p>
+
+        <div class="card">
+            <h3><i class="fas fa-clock"></i> Volvemos en:</h3>
+            <div class="countdown-timer">
+                <div class="countdown-item">
+                    <span class="countdown-number" id="days">02</span>
+                    <span class="countdown-label">Días</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="hours">12</span>
+                    <span class="countdown-label">Horas</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="minutes">45</span>
+                    <span class="countdown-label">Minutos</span>
+                </div>
+                <div class="countdown-item">
+                    <span class="countdown-number" id="seconds">30</span>
+                    <span class="countdown-label">Segundos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-tasks"></i> Progreso de la actualización</h3>
+            <div class="progress-info">
+                <span>Completado</span>
+                <span>65%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-envelope"></i> Contacto de Emergencia</h3>
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span>fundacionepliriodelosvalles@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span>+57 320 268 2396</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Sincelejo, Sucre - Colombia</span>
+            </div>
+        </div>
+
+        <div class="social-links">
+            <a href="#" class="social-link" aria-label="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="#" class="social-link" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date();
+            targetDate.setDate(targetDate.getDate() + 9); // 2 días desde ahora
+            targetDate.setHours(12, 0, 0, 0); // Medio día
+            
+            const now = new Date();
+            const difference = targetDate - now;
+            
+            if (difference <= 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                return;
+            }
+            
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Actualizar cada segundo
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Ejecutar inmediatamente
+        
+        // Efecto de progreso aleatorio para simular actividad
+        setInterval(() => {
+            const progress = document.querySelector('.progress');
+            const progressText = document.querySelector('.card:nth-child(3) .progress-info span:last-child');
+            const currentWidth = parseInt(progress.style.width) || 65;
+            const newWidth = Math.min(95, currentWidth + Math.random() * 5);
+            progress.style.width = newWidth + '%';
+            
+            // Actualizar porcentaje
+            progressText.textContent = Math.round(newWidth) + '%';
+        }, 5000);
+        
+        // Crear partículas de fondo
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Tamaño aleatorio
+                const size = Math.random() * 6 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Posición aleatoria
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100}%`;
+                
+                // Animación con duración aleatoria
+                const duration = Math.random() * 20 + 10;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Inicializar partículas cuando la página cargue
+        window.addEventListener('load', createParticles);
+    </script>
+</body>
+</html>

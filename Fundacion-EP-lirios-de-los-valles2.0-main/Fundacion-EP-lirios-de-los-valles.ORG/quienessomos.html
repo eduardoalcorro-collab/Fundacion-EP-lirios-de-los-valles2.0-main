@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos - Fundación EP Lirio de los Valles</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./img/fav-icon fundacion.png">  
+    <link rel="stylesheet" href="./estilos/quienessomos.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn theme-btn-light active" onclick="setTheme('light')" title="Tema Claro">☀️</button>
+        <button class="theme-btn theme-btn-dark-green" onclick="setTheme('dark-green')" title="Tema Verde Oscuro">🌲</button>
+        <button class="theme-btn theme-btn-dark" onclick="setTheme('dark')" title="Tema Oscuro">🌙</button>
+        <button class="theme-btn theme-btn-coffee" onclick="setTheme('coffee')" title="Tema Café">☕</button>
+        <button class="theme-btn theme-btn-blue" onclick="setTheme('blue')" title="Tema Azul">💧</button>
+        <button class="theme-btn theme-btn-pink" onclick="setTheme('pink')" title="Tema Rosa">🌸</button>
+        <button class="theme-btn theme-btn-purple" onclick="setTheme('purple')" title="Tema Púrpura">👑</button>
+        <button class="theme-btn theme-btn-orange" onclick="setTheme('orange')" title="Tema Naranja">🌅</button>
+        <button class="theme-btn theme-btn-yellow" onclick="setTheme('yellow')" title="Tema Amarillo">🌻</button>
+
+    </div>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="./img/logo.jpg" alt="Logo EP Lirio de los Valles">
+                </div>
+                <div class="logo-text">Fundación EP Lirio de los Valles</div>
+                <link rel="icon" href="./img/fav-icon.png" type="image/png">
+            </div>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienessomos.html">Quiénes Somos</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="donar.html">Donar</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Nuestro Equipo</h1>
+            <p class="hero-subtitle">Personas comprometidas con el servicio, la solidaridad y la transformación social</p>
+            <p class="hero-description" style="text-align: justify;">
+                En la Fundación EP Lirio de los Valles, contamos con un equipo humano apasionado por servir y transformar 
+                vidas. Está conformado por profesionales, voluntarios y líderes comunitarios que dedican su tiempo, conocimiento 
+                y corazón a generar oportunidades para quienes más lo necesitan.
+                Cada integrante de nuestro equipo comparte un propósito común: sembrar esperanza y construir un futuro digno para las familias vulnerables.
+            </p>
+        </div>
+    </section>
+    <!-- Nuestra Historia -->
+    <section class="history-section" id="quienes-somos">
+        <div class="history-content">
+            <div class="history-text">
+                <h2>Nuestra Historia</h2>
+                <p style="text-align: justify;">
+                    <strong> <i>"Siguiendo el ejemplo de Jesús, sirviendo con amor y esperanza"</i> </strong>
+                   La Fundación EP Lirio de los Valles nació en Sincelejo, Sucre, en el año 2008, como un acto de fe y amor al prójimo. 
+                   Inspirados en el ejemplo de Jesús, comenzamos ayudando en silencio, sin buscar reconocimiento, recordando las palabras de Mateo 6:3: “Que tu mano izquierda no sepa lo que hace tu derecha.
+                </p>
+                <p style="text-align: justify;">
+                    Con el tiempo, ese gesto humilde se transformó en un movimiento solidario que ha tocado más de 300,000 corazones. Hemos entregado mercados, viviendas, vehículos y alimentos,
+                     pero lo más valioso siempre ha sido nuestro corazón dispuesto a servir.
+                </p>
+                <p style="text-align: justify;">
+                    A través de nuestro Proyecto Esperanza, llevamos fe, paz y alegría a familias, comunidades y personas privadas de la libertad. 
+                    Hoy soñamos con extender este mensaje de amor y esperanza a más de 195 países, demostrando que ayudar es nuestra pasión y la forma más grata de vivir.
+                </p>
+            </div>
+
+            <div class="history-image" style="width: auto;">
+                <img src="./img/Img 8.JPG" alt="Nuestra Historia">
+            </div>
+        </div>
+    </section>
+    <!-- Nuestro Equipo -->
+    <section class="team-section">
+        <h2 class="section-title">Nuestro Equipo Directivo</h2>
+        <p class="section-subtitle">Un equipo comprometido con transformar vidas y sembrar esperanza.</p>
+        
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="./img/director.jpg" alt="María Rodríguez">
+                </div>
+                <h3 class="member-name">Evil Palacio</h3>
+                <p class="member-role">Director General</p>
+                <p class="member-description">
+                    Evil Palacio Pereira, Director General de la Fundación EP Lirio de los Valles,
+                    lidera con compromiso y dedicación una labor que por más de 30 años ha sido ejemplo de servicio y solidaridad, 
+                    llevando ayuda al prójimo sin esperar nada a cambio.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="./img/medico.png" alt="Carlos Méndez">
+                </div>
+                <h3 class="member-name">Eugenio Calderon</h3>
+                <p class="member-role">Médico Oftalmólogo</p>
+                <p class="member-description">
+                    Dr. Eugenio Calderón,
+                    es un servidor de Dios comprometido con el bienestar de la comunidad. Su vocación, 
+                    humildad y espíritu solidario lo han llevado a brindar su conocimiento y tiempo al servicio de quienes más lo necesitan, 
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="./img/contador.png" alt="Ana Gómez">
+                </div>
+                <h3 class="member-name">Rafael Arrieta</h3>
+                <p class="member-role">Contador Publico</p>
+                <p class="member-description">
+                    Contador Público de la Fundación EP Lirio de los Valles, garantiza la transparencia y el buen manejo de los recursos.
+                     Su compromiso y responsabilidad aseguran un control financiero claro y confiable, fortaleciendo la confianza y sostenibilidad de nuestra labor social.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="./img/abogado.png" alt="Javier López">
+                </div>
+                <h3 class="member-name">Eugenio Calderon B</h3>
+                <p class="member-role">Abogado</p>
+                <p class="member-description">
+                    Calderón Barreto, abogado apasionado por el derecho y por hacer lo correcto, 
+                    es un servidor comprometido con la justicia y el bienestar de los demás. 
+                    Su entrega y vocación de servicio reflejan los valores que fortalecen la misión de la Fundación EP Lirio de los Valles.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="./img/psicologa.png" alt="Javier López">
+                </div>
+                <h3 class="member-name">Vilma Amaris</h3>
+                <p class="member-role">Psicologa</p>
+                <p class="member-description">
+                    Psicóloga Social Comunitaria de la Fundación EP Lirio de los Valles, 
+                    ha trabajado con comunidades indígenas, afrocolombianas y Roon, promoviendo el bienestar emocional y social. Se distingue por su calidez humana y su espíritu solidario, siempre dispuesta a servir y acompañar a los demás con empatía y dedicación.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <div class="team-member">
+                <div class="member-image">
+                    <img src="./img/comunidadldlv1.jpg" alt="Javier López">
+                </div>
+                <h3 class="member-name">Familia Lirio de los Valles</h3>
+                <p class="member-role">Comunidad de servicio</p>
+                <p class="member-description">
+                    Somos una gran familia conformada por profesionales comprometidos con el bienestar y el desarrollo de nuestras comunidades.
+                    Nos une la vocación de servir, el amor por lo que hacemos y la fe en Dios, que guía cada uno de nuestros pasos.
+                    Con entrega, humildad y esperanza, trabajamos día a día por quienes más lo necesitan, sembrando semillas de transformación, solidaridad y vida.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Actividades en Acción -->
+    <section class="activities-section">
+        <h2 class="section-title">Nuestras Actividades en Acción</h2>
+        <p class="section-subtitle">Calderón Barreto, abogado apasionado por el derecho y por hacer lo correcto, es un servidor comprometido con la justicia y el bienestar de los demás.
+           Su entrega y vocación de servicio reflejan los valores que fortalecen la misión de la Fundación EP Lirio de los Valles.</p>
+        
+        <div class="activities-grid">
+            <div class="activity-card">
+                <div class="activity-image">
+                    <img src="./img/actividad1.jpg" alt="Educación Ambiental">
+                </div>
+                <div class="activity-overlay">
+                    <h3 class="activity-title">Educación Ambiental</h3>
+                    <p class="activity-description">Talleres con niños y jóvenes sobre la importancia de proteger nuestro medio ambiente.</p>
+                </div>
+            </div>
+            
+            <div class="activity-card">
+                <div class="activity-image">
+                    <img src="./img/actividad2.jpg" alt="Reforestación">
+                </div>
+                <div class="activity-overlay">
+                    <h3 class="activity-title">Reforestación</h3>
+                    <p class="activity-description">Plantación de árboles nativos para restaurar ecosistemas degradados.</p>
+                </div>
+            </div>
+            
+            <div class="activity-card">
+                <div class="activity-image">
+                    <img src="./img/actividad3.jpg" alt="Limpieza de Ríos">
+                </div>
+                <div class="activity-overlay">
+                    <h3 class="activity-title">Limpieza de Ríos</h3>
+                    <p class="activity-description">Jornadas comunitarias para limpiar y proteger nuestros cuerpos de agua.</p>
+                </div>
+            </div>
+            
+            <div class="activity-card">
+                <div class="activity-image">
+                    <img src="./img/actividad4.jpg" alt="Huertos Comunitarios">
+                </div>
+                <div class="activity-overlay">
+                    <h3 class="activity-title">Huertos Comunitarios</h3>
+                    <p class="activity-description">Creación de huertos urbanos para promover la agricultura sostenible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Nuestros Valores -->
+    <section class="values-section">
+        <h2 class="section-title">Nuestros Valores</h2>
+        <p class="section-subtitle">Principios que guían nuestro trabajo diario</p>
+        
+        <div class="values-grid">
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-leaf"></i>
+                </div>
+                <h3 class="value-title">Amor y Fe</h3>
+                <p class="value-description">
+                    Siguiendo el ejemplo de Jesús, trabajamos con un corazón dispuesto, llevando esperanza y consuelo a quienes más lo necesitan.
+                </p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-hand-holding-heart"></i>
+                </div>
+                <h3 class="value-title">Transparencia y Responsabilidad</h3>
+                <p class="value-description">
+                    Administramos cada recurso con integridad, garantizando la confianza y sostenibilidad de nuestra labor social.
+                </p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h3 class="value-title">Solidaridad y el Bien Común</h3>
+                <p class="value-description">
+                    Nos unimos a las comunidades para construir juntos oportunidades, bienestar y transformación social.
+                </p>
+            </div>
+            
+            <div class="value-card">
+                <div class="value-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <h3 class="value-title">Mantener Viva la Esperanza</h3>
+                <p class="value-description">
+                    Inspiramos a otros a creer, soñar y actuar, demostrando que ayudar es nuestra pasión y la forma más grata de vivir.
+                </p>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">
+                        <img src="./img/logo.jpg" alt="Logo EP Lirio de los Valles">
+                    </div>
+                    <div class="footer-logo-text"> Fundación EP Lirio de los Valles</div>
+                </div>
+                <p class="footer-description">
+                    Protegiendo el futuro a través de la educación y conservación ambiental. 
+                    Nuestro compromiso es crear un mundo más sostenible para las próximas generaciones.
+                </p>
+                <div class="social-links-footer">
+                    <a href="#" class="social-link-footer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link-footer"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link-footer"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link-footer"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-title">Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="quienessomos.html"><i class="fas fa-chevron-right"></i> Quiénes Somos</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galeria</a></li>
+                    <li><a href="donar.html"><i class="fas fa-chevron-right"></i> Donar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Información</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="terminosycondiciones.html"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Contacto</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:fundacionepliriodelosvalles@gmail.com"><i class="fas fa-envelope"></i>fundacionepliriodelosvalles@gmail.com</a></li>
+                    <li><a href="tel:+573202682396"><i class="fas fa-phone"></i> +573202682396</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Ciudad Sincelejo, Sucre</a></li>
+                    <li><a href="https://www.google.es/maps?daddr=CARRERA+7+B+29+B+44+BRR+EL+CORTIJO,+SINCELEJO,+SUCRE"><i class="fas fa-map-marker-alt"></i> Direccion, CARRERA 7 B 29 B 44 BARRIO EL CORTIJO</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Fundación EP Lirio de los Valles. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Button -->
+    <a href="https://walink.co/81f70b" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contáctanos por WhatsApp</span>
+    </a>
+    
+    <!-- Chatbot Button -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot-tooltip">Asistente Virtual</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <span>Asistente Virtual</span>
+                <button class="chatbot-close" id="chatbot-close">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    ¡Hola! 👋 Soy tu asistente virtual de la Fundación EP Lirio de los Valles. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje...">
+                <button id="chatbot-send">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="./Javascript/quienessomos.js"></script>
+</body>
+</html>

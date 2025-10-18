@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Fundación EP Lirio de los Valles</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./img/fav-icon fundacion.png">
+   <link rel="stylesheet" href="./estilos/galeria.css">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn theme-btn-light active" onclick="setTheme('light')" title="Tema Claro">☀️</button>
+        <button class="theme-btn theme-btn-dark-green" onclick="setTheme('dark-green')" title="Tema Verde Oscuro">🌲</button>
+        <button class="theme-btn theme-btn-dark" onclick="setTheme('dark')" title="Tema Oscuro">🌙</button>
+        <button class="theme-btn theme-btn-coffee" onclick="setTheme('coffee')" title="Tema Café">☕</button>
+        <button class="theme-btn theme-btn-blue" onclick="setTheme('blue')" title="Tema Azul">💧</button>
+        <button class="theme-btn theme-btn-pink" onclick="setTheme('pink')" title="Tema Rosa">🌸</button>
+        <button class="theme-btn theme-btn-purple" onclick="setTheme('purple')" title="Tema Púrpura">👑</button>
+        <button class="theme-btn theme-btn-orange" onclick="setTheme('orange')" title="Tema Naranja">🌅</button>
+        <button class="theme-btn theme-btn-yellow" onclick="setTheme('yellow')" title="Tema Amarillo">🌻</button>
+    </div>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="./img/logo.jpg" alt="Logo EP Lirio de los Valles">
+                </div>
+                <div class="logo-text">Fundación EP Lirio de los Valles</div>
+            </div>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienessomos.html">Quiénes Somos</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="donar.html">Donar</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="gallery-hero" id="inicio">
+        <div class="gallery-hero-content">
+            <h1 class="gallery-title">Galería de Imágenes</h1>
+            <p class="gallery-subtitle">
+                Explora nuestra colección de momentos especiales, proyectos en acción y la belleza de la La fe que protegemos.
+            </p>
+        </div>
+    </section>
+    <!-- Filters -->
+    <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="Recreación">Recreación</button>
+        <button class="filter-btn" data-filter="educacion">Educación</button>
+        <button class="filter-btn" data-filter="comunidad">Comunidad</button>
+        <button class="filter-btn" data-filter="La fe">La fe</button>
+    </div>
+    <!-- Gallery Grid -->
+    <div class="gallery-grid" id="gallery-grid">
+
+        <!-- Item 1 -->
+        <div class="gallery-item" data-category="Recreación">
+            <img src="./img/niñosfut1.jpeg" alt="Proyecto de apoyo a la comunidad" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Apoyo al deporte desde la niñez</h3>
+                <p class="gallery-item-category">Recreación</p>
+            </div>
+        </div>
+        
+        <!-- Item 3 -->
+        <div class="gallery-item" data-category="comunidad">
+            <img src="./img/comunidad1.jpeg" alt="Voluntarios trabajando juntos" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Visitando a la comunidad</h3>
+                <p class="gallery-item-category">Comunidad</p>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item" data-category="La fe">
+            <img src="./img/srpalacios.jpeg" alt="Biodiversidad protegida" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Todas las edades participan por la fe</h3>
+                <p class="gallery-item-category">La fe</p>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item" data-category="Recreación">
+            <img src="./img/niñosfut2.jpeg" alt="Proyecto de apoyo a la comunidad" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Apoyo al deporte desde la niñez</h3>
+                <p class="gallery-item-category">Recreación</p>
+            </div>
+        </div>
+       
+        <!-- Item 7 -->
+        <div class="gallery-item" data-category="comunidad">
+            <img src="./img/comunidad2.jpeg" alt="Festival ecológico comunitario" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Visitando a la comunidad</h3>
+                <p class="gallery-item-category">Comunidad</p>
+            </div>
+        </div>
+
+        <!-- Item 8 -->
+        <div class="gallery-item" data-category="La fe">
+            <img src="./img/palabracristiana.jpeg" alt="Áreas naturales protegidas" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">La iglesia va hacia quien la necesita</h3>
+                <p class="gallery-item-category">La fe</p>
+            </div>
+        </div>
+
+        <!-- Item 9 -->
+        <div class="gallery-item" data-category="Recreación">
+            <img src="./img/niñosfut3.jpeg" alt="Proyecto de apoyo a la comunidad" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Apoyo al deporte desde la niñez</h3>
+                <p class="gallery-item-category">Recreación</p>
+            </div>
+        </div>
+
+        <!-- Item 11 -->
+        <div class="gallery-item" data-category="comunidad">
+            <img src="./img/comunidad3.jpeg" alt="Festival ecológico comunitario" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Visitando a la comunidad</h3>
+                <p class="gallery-item-category">Comunidad</p>
+            </div>
+        </div>
+
+        <!-- Item 12 -->
+        <div class="gallery-item" data-category="La fe">
+            <img src="./img/comunidadldlv1.jpg" alt="Fauna local protegida" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Cuando la esperanza florece , la vida se transforma</h3>
+                <p class="gallery-item-category">La fe</p>
+            </div>
+        </div>
+
+    <!-- Item 10 -->
+        <div class="gallery-item" data-category="educacion">
+            <img src="https://placehold.co/600x400/22c55e/ffffff?text=Escuela+Sostenible" alt="Programa escolar sostenible" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Escuela Sostenible</h3>
+                <p class="gallery-item-category">Educación</p>
+            </div>
+        </div>
+
+<!-- Item 2 -->
+        <div class="gallery-item" data-category="educacion">
+            <img src="https://placehold.co/600x400/10b981/ffffff?text=Taller+Educativo" alt="Taller educativo para niños" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Taller Educativo</h3>
+                <p class="gallery-item-category">Educación</p>
+            </div>
+        </div>
+
+ <!-- Item 6 -->
+        <div class="gallery-item" data-category="educacion">
+            <img src="https://placehold.co/600x400/14b8a6/ffffff?text=Charla+Ambiental" alt="Charla sobre medio ambiente" class="gallery-image">
+            <div class="gallery-overlay">
+                <h3 class="gallery-item-title">Charla Ambiental</h3>
+                <p class="gallery-item-category">Educación</p>
+            </div>
+        </div>
+    </div>
+
+   
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <button class="lightbox-close" id="lightbox-close">&times;</button>
+            <img src="" alt="" class="lightbox-image" id="lightbox-image">
+            <button class="lightbox-nav lightbox-prev" id="lightbox-prev">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="lightbox-nav lightbox-next" id="lightbox-next">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+            <div class="lightbox-caption" id="lightbox-caption"></div>
+        </div>
+    </div>
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">
+                        <img src="./img/logo.jpg" alt="Logo EP Lirio de los Valles">
+                    </div>
+                    <div class="footer-logo-text">Fundación EP Lirio de los Valles</div>
+                </div>
+                <p class="footer-description">
+                    Protegiendo el futuro a través de la educación y Recreación ambiental. 
+                    Nuestro compromiso es crear un mundo más sostenible para las próximas generaciones.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-title">Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="quienessomos.html"><i class="fas fa-chevron-right"></i> Quiénes Somos</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galeria </a></li>
+                    <li><a href="donar.html"><i class="fas fa-chevron-right"></i> Donar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Información</h3>
+                <ul class="footer-links">
+                <li><a href="politicasdeprivacidad.html"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                <li><a href="terminosycondiciones.html"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Contacto</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:fundacionepliriodelosvalles@gmail.com"><i class="fas fa-envelope"></i> fundacionepliriodelosvalles@gmail.com</a></li>
+                    <li><a href="tel:+573202682396"><i class="fas fa-phone"></i> +573202682396</a></li>
+                    <li><a href="https://share.google/ML8dsMHmsvNXOONn3"><i class="fas fa-map-marker-alt"></i> Ciudad Sincelejo, Sucre</a></li>
+                    <li><a href="https://www.google.es/maps?daddr=CARRERA+7+B+29+B+44+BRR+EL+CORTIJO,+SINCELEJO,+SUCRE"><i class="fas fa-map-marker-alt"></i> Direccion, CARRERA 7 B 29 B 44 BARRIO EL CORTIJO</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Fundación EP Lirio de los Valles. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <!-- WhatsApp Button -->
+    <a href="https://walink.co/81f70b" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contáctanos por WhatsApp</span>
+    </a>
+    <!-- Chatbot Button -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot-tooltip">Asistente Virtual</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <span>Asistente Virtual</span>
+                <button class="chatbot-close" id="chatbot-close">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    ¡Hola! 👋 Soy tu asistente virtual de la Fundación EP Lirio de los Valles. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje...">
+                <button id="chatbot-send">Enviar</button>
+            </div>
+        </div>
+    </div>
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="./Javascript/galeria.js"></script>
+</body>
+</html>

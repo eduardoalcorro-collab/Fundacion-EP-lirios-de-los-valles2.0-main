@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donaciones - Fundación EP Lirio de los Valles</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="./img/fav-icon fundacion.png">
+   <link rel="stylesheet" href="./estilos/donar.css">  
+</head>
+</head>
+<body>
+ <!-- Loading Animation -->
+    <div class="loading">
+        <div class="loader"></div>
+    </div>
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <!-- Theme Switcher -->
+    <div class="theme-switcher">
+        <button class="theme-btn theme-btn-light active" onclick="setTheme('light')" title="Tema Claro">☀️</button>
+        <button class="theme-btn theme-btn-dark-green" onclick="setTheme('dark-green')" title="Tema Verde Oscuro">🌲</button>
+        <button class="theme-btn theme-btn-dark" onclick="setTheme('dark')" title="Tema Oscuro">🌙</button>
+        <button class="theme-btn theme-btn-coffee" onclick="setTheme('coffee')" title="Tema Café">☕</button>
+        <button class="theme-btn theme-btn-blue" onclick="setTheme('blue')" title="Tema Azul">💧</button>
+        <button class="theme-btn theme-btn-pink" onclick="setTheme('pink')" title="Tema Rosa">🌸</button>
+        <button class="theme-btn theme-btn-purple" onclick="setTheme('purple')" title="Tema Púrpura">👑</button>
+        <button class="theme-btn theme-btn-orange" onclick="setTheme('orange')" title="Tema Naranja">🌅</button>
+        <button class="theme-btn theme-btn-yellow" onclick="setTheme('yellow')" title="Tema Amarillo">🌻</button>
+    </div>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <img src="./img/logo.jpg" alt="Logo EP Lirio de los Valles">
+                </div>
+                <div class="logo-text">Fundación EP Lirio de los Valles</div>
+            </div>
+            <nav id="navbar">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="quienessomos.html">Quiénes Somos</a></li>
+                    <li><a href="galeria.html">Galeria</a></li>
+                    <li><a href="donar.html">Donar</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    <!-- Hero de Donaciones con Carousel -->
+    <section class="donations-hero">
+        <div class="hero-carousel-container">
+            <div class="hero-carousel">
+                <div class="carousel-inner" id="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="./img/Banner.png" alt="Conservación Ambiental 1">
+                        <div class="particles-container" id="particles-1"></div>
+                        <div class="carousel-overlay">
+                            <h1 class="carousel-title">¡Siembra esperanza!</h1>
+                            <p class="carousel-subtitle">Cosecha futuro</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./img/img 1.jpg" alt="Conservación Ambiental 2">
+                        <div class="particles-container" id="particles-2"></div>
+                        <div class="carousel-overlay">
+                            <h1 class="carousel-title">¡Siembra esperanza!</h1>
+                            <p class="carousel-subtitle">Cosecha futuro</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="./img/Img 2.jpg" alt="Conservación Ambiental 3">
+                        <div class="particles-container" id="particles-3"></div>
+                        <div class="carousel-overlay">
+                            <h1 class="carousel-title">¡Siembra esperanza!</h1>
+                            <p class="carousel-subtitle">Cosecha futuro</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-control prev" id="prev-btn">
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+                <div class="carousel-control next" id="next-btn">
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+                <div class="carousel-indicators" id="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+        <p class="hero-description">
+            Tu aporte nos permite seguir creando oportunidades para proteger el medio ambiente. 
+            Con cada donación, construimos un futuro más sostenible, promovemos la educación ambiental 
+            y acompañamos sueños que hoy parecen lejanos, pero que con tu ayuda pueden hacerse realidad.
+        </p>
+    </section>
+    
+    <!-- Tipos de Donación -->
+    <section class="donation-types">
+        <h2 class="section-title">Tipos de Donación</h2>
+        <p class="section-subtitle">Elige la forma en que deseas apoyar nuestra causa</p>
+        
+        <div class="donation-grid">
+            <div class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-hand-holding-usd"></i>
+                </div>
+                <h3 class="donation-title">Donaciones Únicas</h3>
+                <p class="donation-description">
+                    Aporta la cantidad que desees, una sola vez. Cada contribución, sin importar el monto, 
+                    hace una diferencia significativa en nuestros proyectos de conservación.
+                </p>
+                <a href="#metodos-pago" class="donation-btn">Donar Ahora</a>
+            </div>
+            
+            <div class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3 class="donation-title">Donaciones Recurrentes</h3>
+                <p class="donation-description">
+                    Conviértete en un donante mensual y brinda un apoyo constante a nuestros proyectos. 
+                    Tu compromiso continuo nos permite planificar a largo plazo y maximizar nuestro impacto.
+                </p>
+                <a href="#metodos-pago" class="donation-btn">Donar Mensualmente</a>
+            </div>
+            
+            <div class="donation-card">
+                <div class="donation-icon">
+                    <i class="fas fa-gift"></i>
+                </div>
+                <h3 class="donation-title">Donaciones en Especie</h3>
+                <p class="donation-description">
+                    Materiales educativos, herramientas para jardinería, equipos de oficina o cualquier recurso 
+                    que pueda ayudar en nuestros proyectos de conservación y educación ambiental.
+                </p>
+                <a href="https://walink.co/81f70b" class="donation-btn">Coordinar Donación</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Métodos de Pago -->
+    <section class="payment-methods-section" id="metodos-pago">
+        <h2 class="section-title">Métodos de Pago</h2>
+        <p class="section-subtitle">Para hacer tu donación, ponemos a tu disposición métodos seguros y fáciles de usar</p>
+        
+        <div class="payment-methods-container">
+            <div class="payment-method-card">
+                <div class="payment-method-icon">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h3 class="payment-method-title">Bancolombia</h3>
+                <p class="payment-method-description">
+                    Realiza tu donación a través de transferencia bancaria directa. 
+                    Es un método seguro y confiable para donantes en Colombia.
+                </p>
+                <div class="payment-details">
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Titular:</span>
+                        <span class="payment-detail-value">Fundación EP Lirio de los Valles</span>
+                    </div>
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Tipo de cuenta:</span>
+                        <span class="payment-detail-value">Cuenta Corriente</span>
+                    </div>
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Nº Cuenta:</span>
+                        <span class="payment-detail-value" id="bancolombia-account">123-456789-01</span>
+                    </div>
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Código Swift:</span>
+                        <span class="payment-detail-value" id="bancolombia-swift">COBMCOBM</span>
+                    </div>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('bancolombia-account')">Copiar Número de Cuenta</button>
+            </div>
+            
+            <div class="payment-method-card">
+                <div class="payment-method-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3 class="payment-method-title">Nequi</h3>
+                <p class="payment-method-description">
+                    Envía tu donación de forma instantánea a través de Nequi, 
+                    la billetera digital más popular de Colombia.
+                </p>
+                <div class="payment-details">
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Nº Teléfono:</span>
+                        <span class="payment-detail-value" id="nequi-number">+573202682396</span>
+                    </div>
+                    <div class="payment-detail-item">
+                        <span class="payment-detail-label">Nombre en Nequi:</span>
+                        <span class="payment-detail-value">Fundación EP Lirio de los Valles</span>
+                    </div>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('nequi-number')">Copiar Número de Teléfono</button>
+            </div>
+            
+            <div class="payment-method-card">
+                <div class="payment-method-icon">
+                    <i class="fab fa-paypal"></i>
+                </div>
+                <h3 class="payment-method-title">PayPal</h3>
+                <p class="payment-method-description">
+                    Realiza tu donación internacional de forma segura con PayPal. 
+                    Aceptamos pagos desde cualquier parte del mundo.
+                </p>
+                <a href="#" class="paypal-btn" onclick="showPayPalModal()">
+                    <i class="fab fa-paypal"></i> Donar con PayPal
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mensaje Final -->
+    <section class="donations-hero" style="padding: 4rem 5% 6rem; background: linear-gradient(135deg, var(--verde-claro), var(--blanco));">
+        <h2 class="carousel-title" style="font-size: 2.5rem; margin: 0 auto 1rem; color: var(--verde-oscuro);">¡Cada luz que se enciende, ilumina un camino!</h2>
+        <p class="hero-description">
+            En la Fundación EP Lirio de los Valles, creemos en el poder de la solidaridad para transformar realidades. 
+            Tu contribución, por pequeña que parezca, tiene el potencial de generar un impacto significativo en la conservación 
+            de nuestro medio ambiente y en la educación de las futuras generaciones.
+        </p>
+        <p class="hero-description">
+            ¡Súmate y sé parte del cambio! Cada donación cuenta, cada acción importa, cada gesto de solidaridad construye un futuro mejor.
+        </p>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">
+                    <div class="footer-logo-icon">
+                        <img src="./img/logo.jpg" alt="Logo EP Lirio de los Valles">
+                    </div>
+                    <div class="footer-logo-text">Fundación EP Lirio de los Valles</div>
+                </div>
+                <p class="footer-description">
+                    Protegiendo el futuro a través de la educación y conservación ambiental. 
+                    Nuestro compromiso es crear un mundo más sostenible para las próximas generaciones.
+                </p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-title">Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="quienessomos.html"><i class="fas fa-chevron-right"></i> Quiénes Somos</a></li>
+                    <li><a href="galeria.html"><i class="fas fa-chevron-right"></i> Galeria</a></li>
+                    <li><a href="donar.html"><i class="fas fa-chevron-right"></i> Donar</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Información</h3>
+                <ul class="footer-links">
+                    <li><a href="politicasdeprivacidad.html"><i class="fas fa-chevron-right"></i> Política de Privacidad</a></li>
+                    <li><a href="terminosycondiciones.html"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Contacto</h3>
+                <ul class="footer-links">
+                    <li><a href="mailto:fundacionepliriodelosvalles@gmail.com"><i class="fas fa-envelope"></i>fundacionepliriodelosvalles@gmail.com</a></li>
+                    <li><a href="tel:+573202682396"><i class="fas fa-phone"></i> +573202682396</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Ciudad Sincelejo, Sucre</a></li>
+                    <li><a href="https://www.google.es/maps?daddr=CARRERA+7+B+29+B+44+BRR+EL+CORTIJO,+SINCELEJO,+SUCRE"><i class="fas fa-map-marker-alt"></i> Direccion, CARRERA 7 B 29 B 44 BARRIO EL CORTIJO</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Fundación EP Lirio de los Valles. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- WhatsApp Button -->
+    <a href="https://walink.co/81f70b" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span class="whatsapp-tooltip">Contáctanos por WhatsApp</span>
+    </a>
+    
+    <!-- Chatbot Button -->
+    <div class="chatbot-container">
+        <div class="chatbot-toggle" id="chatbot-toggle">
+            <i class="fas fa-robot"></i>
+            <span class="chatbot-tooltip">Asistente Virtual</span>
+        </div>
+        <div class="chatbot-window" id="chatbot-window">
+            <div class="chatbot-header">
+                <span>Asistente Virtual</span>
+                <button class="chatbot-close" id="chatbot-close">&times;</button>
+            </div>
+            <div class="chatbot-messages" id="chatbot-messages">
+                <div class="message bot-message">
+                    ¡Hola! 👋 Soy tu asistente virtual de la Fundación EP Lirio de los Valles. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input" placeholder="Escribe tu mensaje...">
+                <button id="chatbot-send">Enviar</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top" id="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script src="./Javascript/donar.js"></script>
+</body>
+</html>
